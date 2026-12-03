@@ -1,5 +1,47 @@
 window.WORKS=[
  {
+  "id": "concept-zaum",
+  "cat": "concepts",
+  "title": "ZAUM — карточки аромастанции H300 и аромата «Лес после дождя»",
+  "tag": "Тестовое задание · маркетплейсы",
+  "text": "Тестовое задание для ZAUM — бренда аромастанций: семь слайдов для маркетплейсов. Станция H300 как часть интерьера, крупный план корпуса, площадь распыления, флакон «Лес после дождя» и ноты аромата. Сцены собраны в Higgsfield и ChatGPT по реальным фото товара с правилом «товар без изменений», типографика по брендбуку ZAUM. Последний слайд — процесс: до и после доработки.",
+  "cover": "works/concepts/zaum/01.jpg?v=96316004",
+  "media": [
+   {
+    "t": "img",
+    "src": "works/concepts/zaum/01.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/concepts/zaum/02.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/concepts/zaum/03.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/concepts/zaum/04.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/concepts/zaum/05.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/concepts/zaum/06.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/concepts/zaum/07.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/concepts/zaum/08.jpg?v=96316004"
+   }
+  ]
+ },
+ {
   "id": "concept-magnum",
   "cat": "concepts",
   "title": "Magnum — новогодняя кампания «Вычёркивайте» · концепт",
@@ -139,6 +181,36 @@ window.WORKS=[
    {
     "t": "img",
     "src": "works/concepts/coffeeboom/04.jpg"
+   }
+  ]
+ },
+ {
+  "id": "ozon-vacuum",
+  "cat": "cards",
+  "title": "Ozon · Беспроводной моющий пылесос",
+  "tag": "Ozon",
+  "text": "Пять слайдов для карточки Ozon: обложка с главной выгодой «пылесосит и моет за один проход», «было / стало» вместо трёх приборов, сцена с пятном до и после, схема двух баков и самоочистка валика по шагам. Сцены сгенерированы вокруг реального товара, вёрстка в Figma.",
+  "cover": "works/cards/ozon-vacuum/01.jpg?v=96316004",
+  "media": [
+   {
+    "t": "img",
+    "src": "works/cards/ozon-vacuum/01.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/cards/ozon-vacuum/02.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/cards/ozon-vacuum/03.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/cards/ozon-vacuum/04.jpg?v=96316004"
+   },
+   {
+    "t": "img",
+    "src": "works/cards/ozon-vacuum/05.jpg?v=96316004"
    }
   ]
  },
