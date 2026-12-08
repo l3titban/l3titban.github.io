@@ -25,6 +25,7 @@ h2{font-size:clamp(40px,5.4vw,76px)}
 .lede{font-size:clamp(16px,1.5vw,20px);max-width:28em;margin:18px 0 0;color:#dfe2ff}
 button{font-family:inherit}
 :focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+#bgfx{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;overflow:hidden}#bgfx svg{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -349,6 +350,35 @@ footer img{width:72px}footer span:last-child{margin-left:auto}
     for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) if (!inF(x, y) && r() > .52) out += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
     q.innerHTML = `<g fill="#000">${finder(0,0)}${finder(18,0)}${finder(0,18)}${out}</g>`;
   }
+
+  // фон: пунктирные дуги и искры, как в ленте — рисуются на всю высоту страницы под контентом
+  const bg = document.createElement('div'); bg.id = 'bgfx'; bg.setAttribute('aria-hidden', 'true'); document.body.prepend(bg);
+  const drawBg = () => {
+    const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight, mob = W < 700;
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const band = mob ? 620 : 820; let out = '';
+    for (let y = 0; y < H; y += band) {
+      const n = mob ? 2 : 3;
+      for (let i = 0; i < n; i++) {
+        const y0 = y + rnd() * band, y1 = y + rnd() * band * 1.4 - band * .2;
+        const x0 = -60, x3 = W + 60, c1x = W * (.15 + rnd() * .3), c2x = W * (.55 + rnd() * .3);
+        const c1y = y0 + (rnd() - .5) * band * 1.2, c2y = y1 + (rnd() - .5) * band * 1.2;
+        const pink = i === 1;
+        out += `<path d="M${x0} ${y0.toFixed(0)} C${c1x.toFixed(0)} ${c1y.toFixed(0)} ${c2x.toFixed(0)} ${c2y.toFixed(0)} ${x3} ${y1.toFixed(0)}" fill="none" stroke="${pink ? '#FFA9D3' : '#F2EFE8'}" stroke-opacity="${pink ? .85 : .5}" stroke-width="${mob ? 2 : 2.8}" stroke-dasharray="${pink ? '14 9' : '9 9'}" stroke-linecap="round"/>`;
+      }
+      // одна петля-каракуля на полосу
+      const lx = W * (.1 + rnd() * .8), ly = y + rnd() * band, lr = 30 + rnd() * 30;
+      out += `<path d="M${lx - lr * 2} ${ly + lr} C${lx - lr} ${ly + lr * 1.4} ${lx + lr} ${ly + lr * .2} ${lx} ${ly - lr * .6} C${lx - lr * .7} ${ly - lr * 1.2} ${lx - lr * .9} ${ly} ${lx} ${ly + lr * .3} C${lx + lr} ${ly + lr * .8} ${lx + lr * 2} ${ly} ${lx + lr * 3} ${ly - lr * .4}" fill="none" stroke="#F2EFE8" stroke-opacity=".5" stroke-width="2.4" stroke-dasharray="7 7" stroke-linecap="round"/>`;
+      for (let k = 0; k < (mob ? 3 : 5); k++) {
+        const sx = rnd() * W, sy = y + rnd() * band, r = 8 + rnd() * (mob ? 9 : 14), c = rnd() > .45 ? '#F2EFE8' : '#FFA9D3';
+        out += `<path d="M${sx} ${sy - r}C${sx + r * .12} ${sy - r * .3} ${sx + r * .3} ${sy - r * .12} ${sx + r} ${sy}C${sx + r * .3} ${sy + r * .12} ${sx + r * .12} ${sy + r * .3} ${sx} ${sy + r}C${sx - r * .12} ${sy + r * .3} ${sx - r * .3} ${sy + r * .12} ${sx - r} ${sy}C${sx - r * .3} ${sy - r * .12} ${sx - r * .12} ${sy - r * .3} ${sx} ${sy - r}Z" fill="${c}" fill-opacity=".8"/>`;
+      }
+    }
+    bg.style.height = H + 'px';
+    bg.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${out}</svg>`;
+  };
+  let bgT; const bgSoon = () => { clearTimeout(bgT); bgT = setTimeout(drawBg, 150); };
+  addEventListener('resize', bgSoon); addEventListener('load', bgSoon); drawBg();
   // табло
   const boards = [...document.querySelectorAll('.board')];
   boards.forEach(b => {
@@ -380,7 +410,7 @@ footer img{width:72px}footer span:last-child{margin-left:auto}
     track.style.transform = `translateX(${-p * dist}px)`;
     prog.style.width = p * 100 + '%';
   };
-  const measure = () => { dist = Math.max(0, track.scrollWidth - innerWidth); hs.style.height = (innerHeight + dist) + 'px'; update(); };
+  const measure = () => { dist = Math.max(0, track.scrollWidth - innerWidth); hs.style.height = (innerHeight + dist) + 'px'; update(); if (typeof bgSoon === 'function') bgSoon(); };
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', measure);
   addEventListener('load', measure);
