@@ -29,6 +29,7 @@ a{color:inherit;text-decoration:none}
 .nav nav{display:flex;gap:28px;font:800 14px MR;text-transform:uppercase;letter-spacing:.08em}
 .nav nav a{position:relative}.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
 .nav nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav nav{margin-left:auto}.lang{display:flex;gap:2px;margin-left:24px;padding:3px;border:1.5px solid currentColor;border-radius:99px}.lang button{font:800 12px MR;letter-spacing:.08em;color:inherit;background:none;border:0;padding:6px 10px;border-radius:99px;cursor:pointer}.lang button.on{background:#ededed;color:#141415}
 
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,4vw,56px) clamp(28px,5vh,56px)}
@@ -349,29 +350,32 @@ html.rm .man .w{opacity:1}
 </div>
 <button class="zoom" id="zoom" aria-label="Закрыть увеличение"><img alt=""></button>
 <script src="data.js?v=96316004"></script>
+<script src="data_en.js?v=1"></script>
+<script src="i18n_en.js?v=1"></script>
+<script src="i18n.js?v=1"></script>
 <script src="v2/vendor/gsap.min.js"></script>
 <script src="v2/vendor/ScrollTrigger.min.js"></script>
 <script src="v2/vendor/lenis.min.js"></script>
 <script>
 const WORKS=[
- ['concept-magnum','Magnum','Новогодняя кампания «Вычёркивайте»','works/concepts/magnum/01.jpg'],
- ['concept-airastana','Air Astana','Сезонная кампания «Домой. К Новому году»','works/concepts/airastana/01.jpg'],
- ['concept-coffeeboom','Coffee Boom','Ребрендинг кофейни','works/concepts/coffeeboom/01.jpg'],
- ['brand-nyuh','«Нюх»','Айдентика ветклиники','works/brand/nyuh/01.jpg'],
- ['concept-dodo','Додо Пицца','Новогодняя упаковка «Пицца-каток»','works/concepts/dodo/01.jpg'],
- ['concept-vkusvill','ВкусВилл','Редизайн мобильного приложения','works/concepts/vkusvill/01.jpg'],
- ['print-premier','Premier Weekend','Афиша ночного мероприятия','works/print/print-premier/01.jpg',.8],
+ ['concept-magnum','Magnum',T('Новогодняя кампания «Вычёркивайте»','New Year campaign “Cross It Off”'),'works/concepts/magnum/01.jpg'],
+ ['concept-airastana','Air Astana',T('Сезонная кампания «Домой. К Новому году»','Seasonal campaign “Home for New Year”'),'works/concepts/airastana/01.jpg'],
+ ['concept-coffeeboom','Coffee Boom',T('Ребрендинг кофейни','Coffee shop rebranding'),'works/concepts/coffeeboom/01.jpg'],
+ ['brand-nyuh',T('«Нюх»','Nyukh'),T('Айдентика ветклиники','Vet clinic identity'),'works/brand/nyuh/01.jpg'],
+ ['concept-dodo',T('Додо Пицца','Dodo Pizza'),T('Новогодняя упаковка «Пицца-каток»','New Year packaging “Pizza Rink”'),'works/concepts/dodo/01.jpg'],
+ ['concept-vkusvill',T('ВкусВилл','VkusVill'),T('Редизайн мобильного приложения','Mobile app redesign'),'works/concepts/vkusvill/01.jpg'],
+ ['print-premier','Premier Weekend',T('Афиша ночного мероприятия','Night event poster'),'works/print/print-premier/01.jpg',.8],
 ];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$('#track').innerHTML=WORKS.map(([id,b,t,img,ar],i)=>`<a class="card"${ar?` style="width:calc(var(--ch,480px)*${ar})"`:''} href="#w-${id}" data-cur><div class="im"><img src="${img}" alt="${b} — ${t}" loading="lazy"></div><div class="go">↗</div><div class="meta"><div><h3>${b}</h3><div class="t">${t}</div></div><span class="n">${String(i+1).padStart(2,'0')}</span></div></a>`).join('')+`<div class="card last"><a href="#works" data-cur><span>Все работы по категориям ниже</span><span>↓</span></a></div>`;
+$('#track').innerHTML=WORKS.map(([id,b,t,img,ar],i)=>`<a class="card"${ar?` style="width:calc(var(--ch,480px)*${ar})"`:''} href="#w-${id}" data-cur><div class="im"><img src="${img}" alt="${b} — ${t}" loading="lazy"></div><div class="go">↗</div><div class="meta"><div><h3>${b}</h3><div class="t">${t}</div></div><span class="n">${String(i+1).padStart(2,'0')}</span></div></a>`).join('')+`<div class="card last"><a href="#works" data-cur><span>${T('Все работы по категориям ниже','All work by category below')}</span><span>↓</span></a></div>`;
 function fitCards(){const tr=$('#track'),g=$('.gal');const top=tr.getBoundingClientRect().top-g.getBoundingClientRect().top;
  let ch=g.clientHeight-top-92;ch=Math.min(ch,(innerWidth<761?innerWidth*.72:innerWidth*.3)/.75);document.documentElement.style.setProperty('--ch',Math.max(220,ch)+'px')}
 fitCards();addEventListener('resize',fitCards);document.fonts&&document.fonts.ready.then(()=>{fitCards();window.ScrollTrigger&&ScrollTrigger.refresh()});
 $('#ct').textContent=String(WORKS.length).padStart(2,'0');
-const MQ=['Айдентика','Соцсети','Карточки WB и Kaspi','Упаковка','Видеореклама','Моушн','Маскоты','Полиграфия'];
+const MQ=T(['Айдентика','Соцсети','Карточки WB и Kaspi','Упаковка','Видеореклама','Моушн','Маскоты','Полиграфия'],['Identity','Social media','WB & Kaspi cards','Packaging','Video ads','Motion','Mascots','Print']);
 $('#mq').innerHTML=[...MQ,...MQ].map(w=>`<span>${w} <b>/</b></span>`).join('');
 // manifesto words
-const mp=$('#manp');const HL=['остановиться,','три','секунды','купить.','идеи,'];
+const mp=$('#manp');const HL=T(['остановиться,','три','секунды','купить.','идеи,'],['stop,','three','seconds','buy.','idea,']);
 mp.innerHTML=mp.textContent.split(' ').map(w=>`<span class="w${HL.includes(w)?' hl':''}">${w}</span>`).join('');
 // split headings into masked lines
 $$('.split').forEach(h=>{h.innerHTML=h.innerHTML.split(/<br\s*\/?>/).map(l=>`<span class="ln"><span>${l}</span></span>`).join('')});
@@ -379,7 +383,7 @@ $$('.split').forEach(h=>{h.innerHTML=h.innerHTML.split(/<br\s*\/?>/).map(l=>`<sp
 const sysReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let force=false;try{force=localStorage.getItem('v2motion')==='on'}catch(e){}
 const reduce=sysReduce&&!force;
-if(sysReduce){const b=document.createElement('button');b.className='mtog';b.textContent=force?'Выключить анимации':'В системе выключены анимации — включить';
+if(sysReduce){const b=document.createElement('button');b.className='mtog';b.textContent=force?T('Выключить анимации','Turn animations off'):T('В системе выключены анимации — включить','Animations are off in your system - turn on');
  b.onclick=()=>{try{localStorage.setItem('v2motion',force?'off':'on')}catch(e){}location.reload()};document.body.appendChild(b)}
 if(reduce)document.documentElement.classList.add('rm');
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -471,32 +475,32 @@ $$('.ph video').forEach(v=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIn
 {
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const TG='https://t.me/l3titban_work';
-const NOTE='Концепт редизайна. Фото товара — продавца, графика и вёрстка — мои.';
+const NOTE=T('Концепт редизайна. Фото товара — продавца, графика и вёрстка — мои.','Redesign concept. Product photos are the seller’s, graphics and layout are mine.');
 const W=(window.WORKS||[]).filter(w=>w.cat!=='video');
 const CATS=[
- {id:'concepts',name:'Концепты для брендов',desc:'Неофициальные концепты для реальных компаний: рекламные кампании, упаковка, приложение и ребрендинг.'},
- {id:'motion',name:'Моушн и ролики',desc:'Рекламные ролики для брендов: 15 секунд, вертикаль, диктор, моушн-монтаж и звук.'},
- {id:'smm',name:'Соцсети и баннеры',desc:'Ленты, сторис, рекламные баннеры и email-рассылки в стиле бренда.'},
- {id:'brand',name:'Лого и айдентика',desc:'Знаки, логотипы и фирменный стиль: цвет, шрифты, носители.'},
- {id:'print',name:'Наружка и полиграфия',desc:'Билборды, ситилайты, флаеры, буклеты и меню — с мокапами и чистовыми макетами.'},
- {id:'cards',name:'Карточки маркетплейсов',desc:'Инфографика для Kaspi и Wildberries: обложки, слайды и «было / стало».'},
- {id:'apps',name:'Приложения',desc:'Мобильные приложения: сценарии, экраны и личные кабинеты.'},
- {id:'pack',name:'Упаковка',desc:'Коробки и пакеты с развёрткой под печать, лицевой стороной и видом на полке.'},
- {id:'decks',name:'Презентации',desc:'Презентации для партнёров и клиентов: структура, графики, слайды 16:9.'},
- {id:'mascots',name:'Маскоты',desc:'Персонажи для брендов и карточек: от скетча до стикерпака.'},
- {id:'sites',name:'Сайты',desc:'Сайты с нуля и редизайны: от схемы до живой вёрстки.'}
+ {id:'concepts',name:T('Концепты для брендов','Brand concepts'),desc:T('Неофициальные концепты для реальных компаний: рекламные кампании, упаковка, приложение и ребрендинг.','Unofficial concepts for real companies: ad campaigns, packaging, an app and a rebrand.')},
+ {id:'motion',name:T('Моушн и ролики','Motion and video'),desc:T('Рекламные ролики для брендов: 15 секунд, вертикаль, диктор, моушн-монтаж и звук.','Ad spots for brands: 15 seconds, vertical, voiceover, motion editing and sound.')},
+ {id:'smm',name:T('Соцсети и баннеры','Social media and banners'),desc:T('Ленты, сторис, рекламные баннеры и email-рассылки в стиле бренда.','Feeds, stories, ad banners and email newsletters in the brand style.')},
+ {id:'brand',name:T('Лого и айдентика','Logo and identity'),desc:T('Знаки, логотипы и фирменный стиль: цвет, шрифты, носители.','Marks, logos and brand identity: color, type, applications.')},
+ {id:'print',name:T('Наружка и полиграфия','Outdoor and print'),desc:T('Билборды, ситилайты, флаеры, буклеты и меню — с мокапами и чистовыми макетами.','Billboards, city lights, flyers, booklets and menus, with mockups and print-ready layouts.')},
+ {id:'cards',name:T('Карточки маркетплейсов','Marketplace cards'),desc:T('Инфографика для Kaspi и Wildberries: обложки, слайды и «было / стало».','Infographics for Kaspi, Wildberries and Ozon: covers, slides and before / after.')},
+ {id:'apps',name:T('Приложения','Apps'),desc:T('Мобильные приложения: сценарии, экраны и личные кабинеты.','Mobile apps: user flows, screens and accounts.')},
+ {id:'pack',name:T('Упаковка','Packaging'),desc:T('Коробки и пакеты с развёрткой под печать, лицевой стороной и видом на полке.','Boxes and bags with print-ready dielines, front views and shelf views.')},
+ {id:'decks',name:T('Презентации','Presentations'),desc:T('Презентации для партнёров и клиентов: структура, графики, слайды 16:9.','Decks for partners and clients: structure, charts, 16:9 slides.')},
+ {id:'mascots',name:T('Маскоты','Mascots'),desc:T('Персонажи для брендов и карточек: от скетча до стикерпака.','Characters for brands and product cards: from sketch to sticker pack.')},
+ {id:'sites',name:T('Сайты','Websites'),desc:T('Сайты с нуля и редизайны: от схемы до живой вёрстки.','Websites from scratch and redesigns: from wireframe to live build.')}
 ].filter(c=>W.some(w=>w.cat===c.id));
 const CASES=[
- {id:'nyuh',name:'Нюх',sub:'ветклиника и зоомагазин',c:'#1d6b4c',hero:'brand-nyuh',text:'Ветклиника с зоомагазином у дома. Знак — собачий нос с ветеринарным крестиком вместо блика, мятная палитра вместо «больничного» синего. Из одного знака выросли вывеска, приложение, иконки, упаковка лакомств и корма, рекламный ролик, email-рассылка, полиграфия и презентация франшизы.',ids:['case-nyuh','brand-nyuh','video-nyuh','icons-nyuh','app-nyuh','smm-nyuh','email-nyuh','pack-nyuh','pack-nyuh-food','print-nyuh','deck-nyuh']},
- {id:'grunt',name:'ГРУНТ',sub:'обжарка кофе и кофейня',c:'#b5653a',hero:'pack-grunt-bag',text:'Маленький ростер с кофейней. Слои почвы — сквозной мотив: на упаковке, в меню, в презентации. Вкус пишем крупным курсивом, как в винной карте.',ids:['brand-grunt','pack-grunt-bag','pack-grunt','print-grunt','smm-grunt','deck-grunt']},
- {id:'lepim',name:'ЛЕПИМ',sub:'доставка домашних пельменей',c:'#e8432e',hero:'brand-lepim',text:'Доставка пельменей с маскотом Пышем. Тёплый красный и жёлтый, круглые формы и персонаж, который живёт везде: от ленты в соцсетях до ситилайта и коробки в морозилке.',ids:['brand-lepim','mascot-pysh','app-lepim','pack-lepim','print-lepim','smm-lepim']},
- {id:'blik',name:'Блик',sub:'детейлинг-студия',c:'#ff4b1f',hero:'brand-blik',text:'Детейлинг-студия. Знак — искра-блик, ради которой машину полируют. Чёрный, хром и оранжевая деталь — в айдентике, соцсетях, на билборде и в коммерческом предложении для автопарков.',ids:['brand-blik','smm-blik','print-blik','deck-blik']},
- {id:'stebel',name:'Стебель',sub:'цветочная мастерская',c:'#f3c9c4',hero:'print-stebel',text:'Цветочная мастерская. Стебель, изогнутый в букву «С», с бутоном вместо точки. Айдентика и праздничная полиграфия: постер, открытка и бирка в каждый букет.',ids:['brand-stebel','print-stebel']},
- {id:'igroman',name:'IGROMAN',sub:'PlayStation-клуб',c:'#ffc400',hero:'site-igroman',text:'Клуб PlayStation в Степногорске. Сайт с живой картой зала и бронью, мобильное приложение с личным кабинетом, бонусами и историей визитов.',ids:['site-igroman','app-igroman']}
+ {id:'nyuh',name:T('Нюх','Nyukh'),sub:T('ветклиника и зоомагазин','vet clinic and pet store'),c:'#1d6b4c',hero:'brand-nyuh',text:T('Ветклиника с зоомагазином у дома. Знак — собачий нос с ветеринарным крестиком вместо блика, мятная палитра вместо «больничного» синего. Из одного знака выросли вывеска, приложение, иконки, упаковка лакомств и корма, рекламный ролик, email-рассылка, полиграфия и презентация франшизы.','A neighborhood vet clinic with a pet store. The mark is a dog’s nose with a veterinary cross in place of the highlight, and a mint palette instead of hospital blue. From one mark grew a storefront sign, an app, icons, treat and food packaging, an ad spot, an email newsletter, print and a franchise deck.'),ids:['case-nyuh','brand-nyuh','video-nyuh','icons-nyuh','app-nyuh','smm-nyuh','email-nyuh','pack-nyuh','pack-nyuh-food','print-nyuh','deck-nyuh']},
+ {id:'grunt',name:T('ГРУНТ','GRUNT'),sub:T('обжарка кофе и кофейня','coffee roaster and coffee shop'),c:'#b5653a',hero:'pack-grunt-bag',text:T('Маленький ростер с кофейней. Слои почвы — сквозной мотив: на упаковке, в меню, в презентации. Вкус пишем крупным курсивом, как в винной карте.','A small roaster with a coffee shop. Soil layers are the through-line: on the packaging, the menu and the deck. Flavors are set in large italics, like on a wine list.'),ids:['brand-grunt','pack-grunt-bag','pack-grunt','print-grunt','smm-grunt','deck-grunt']},
+ {id:'lepim',name:T('ЛЕПИМ','LEPIM'),sub:T('доставка домашних пельменей','homemade dumpling delivery'),c:'#e8432e',hero:'brand-lepim',text:T('Доставка пельменей с маскотом Пышем. Тёплый красный и жёлтый, круглые формы и персонаж, который живёт везде: от ленты в соцсетях до ситилайта и коробки в морозилке.','Dumpling delivery with Pysh the mascot. Warm red and yellow, round shapes and a character that lives everywhere: from the social feed to a city light and the box in the freezer.'),ids:['brand-lepim','mascot-pysh','app-lepim','pack-lepim','print-lepim','smm-lepim']},
+ {id:'blik',name:T('Блик','Blik'),sub:T('детейлинг-студия','detailing studio'),c:'#ff4b1f',hero:'brand-blik',text:T('Детейлинг-студия. Знак — искра-блик, ради которой машину полируют. Чёрный, хром и оранжевая деталь — в айдентике, соцсетях, на билборде и в коммерческом предложении для автопарков.','A detailing studio. The mark is a spark of shine - the reason a car gets polished. Black, chrome and an orange detail across the identity, social media, a billboard and a sales offer for vehicle fleets.'),ids:['brand-blik','smm-blik','print-blik','deck-blik']},
+ {id:'stebel',name:T('Стебель','Stebel'),sub:T('цветочная мастерская','flower studio'),c:'#f3c9c4',hero:'print-stebel',text:T('Цветочная мастерская. Стебель, изогнутый в букву «С», с бутоном вместо точки. Айдентика и праздничная полиграфия: постер, открытка и бирка в каждый букет.','A flower studio. A stem bent into the letter S with a bud in place of the dot. Identity and festive print: a poster, a greeting card and a tag for every bouquet.'),ids:['brand-stebel','print-stebel']},
+ {id:'igroman',name:T('IGROMAN','IGROMAN'),sub:T('PlayStation-клуб','PlayStation club'),c:'#ffc400',hero:'site-igroman',text:T('Клуб PlayStation в Степногорске. Сайт с живой картой зала и бронью, мобильное приложение с личным кабинетом, бонусами и историей визитов.','A PlayStation club in Stepnogorsk. A website with a live floor map and booking, a mobile app with an account, bonuses and visit history.'),ids:['site-igroman','app-igroman']}
 ];
-const TOOLS=[['Figma','макеты сайтов и приложений'],['Photoshop','ретушь и вырезка товаров'],['Higgsfield','фото, сцены и видео'],['ElevenLabs','озвучка роликов'],['CapCut','монтаж и субтитры'],['Claude','код, вёрстка, логика'],['HTML / CSS / JS','живые сайты и интерактив']];
+const TOOLS=[['Figma',T('макеты сайтов и приложений','website and app layouts')],['Photoshop',T('ретушь и вырезка товаров','retouching and product cutouts')],['Higgsfield',T('фото, сцены и видео','photos, scenes and video')],['ElevenLabs',T('озвучка роликов','voiceovers')],['CapCut',T('монтаж и субтитры','editing and subtitles')],['Claude',T('код, вёрстка, логика','code, layout, logic')],['HTML / CSS / JS',T('живые сайты и интерактив','live websites and interactivity')]];
 const byId=id=>W.find(w=>w.id===id);
-const word=n=>n%10===1&&n%100!==11?'работа':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'работы':'работ');
+const word=n=>LANG==='en'?(n===1?'project':'projects'):n%10===1&&n%100!==11?'работа':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'работы':'работ');
 const catName=id=>(CATS.find(c=>c.id===id)||{}).name||'';
 const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const icVid='<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
@@ -514,7 +518,7 @@ q('#caseGrid').innerHTML=CASES.map(k=>{const ws=k.ids.map(byId).filter(Boolean),
 q('#toolList').innerHTML=TOOLS.map(t=>`<li><i aria-hidden="true">${t[0].replace(/[^A-Za-zА-я]/g,'').slice(0,2)}</i><span><b>${t[0]}</b><small>${t[1]}</small></span></li>`).join('');
 
 /* all works */
-q('#wsum').textContent=`${W.length} ${word(W.length)} в ${CATS.length} категориях. Нажмите на работу — откроются слайды и видео.`;
+q('#wsum').textContent=T(`${W.length} ${word(W.length)} в ${CATS.length} категориях. Нажмите на работу — откроются слайды и видео.`,`${W.length} ${word(W.length)} in ${CATS.length} categories. Click a project to open slides and video.`);
 let cat=CATS[0].id,tag='all',shown=16;
 const tile=w=>`<a class="tile" href="#w-${w.id}" aria-label="${esc(w.title)}"><img src="${w.cover}" alt="" loading="lazy"><span class="ic">${w.media.some(m=>m.t==='video')?'<span>'+icVid+'</span>':''}${w.media.length>1?'<span>'+icMul+'</span>':''}</span><span class="ov"><b>${esc(w.title)}</b><small>${esc(w.tag)}</small></span></a>`;
 function drawTabs(){q('#tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" type="button" aria-selected="${c.id===cat}" data-c="${c.id}">${c.name}<small>${W.filter(w=>w.cat===c.id).length}</small></button>`).join('')}
@@ -522,9 +526,9 @@ function drawWorks(){
  const c=CATS.find(x=>x.id===cat),list=W.filter(w=>w.cat===cat),tags=[...new Set(list.map(w=>w.tag))];
  const f=list.filter(w=>tag==='all'||w.tag===tag);
  q('#tdesc').textContent=c.desc;
- q('#chips').innerHTML=tags.length>1?['all',...tags].map(t=>`<button class="chip${t===tag?' on':''}" type="button" data-t="${esc(t)}">${t==='all'?'Все '+list.length:esc(t)}</button>`).join(''):'';
+ q('#chips').innerHTML=tags.length>1?['all',...tags].map(t=>`<button class="chip${t===tag?' on':''}" type="button" data-t="${esc(t)}">${t==='all'?T('Все ','All ')+list.length:esc(t)}</button>`).join(''):'';
  q('#grid').innerHTML=f.slice(0,shown).map(tile).join('');
- const m=q('.more');m.hidden=f.length<=shown;q('#more').textContent=`Показать ещё ${Math.min(16,f.length-shown)} из ${f.length-shown}`;
+ const m=q('.more');m.hidden=f.length<=shown;q('#more').textContent=T(`Показать ещё ${Math.min(16,f.length-shown)} из ${f.length-shown}`,`Show ${Math.min(16,f.length-shown)} more of ${f.length-shown}`);
  refresh();
 }
 function setCat(id){if(!CATS.some(c=>c.id===id))return;cat=id;tag='all';shown=16;drawTabs();drawWorks();
@@ -539,10 +543,10 @@ const kase=q('#kase');let curCase=null;
 function openCase(id){const k=CASES.find(x=>x.id===id);if(!k)return false;
  if(curCase!==id){curCase=id;
   const ws=k.ids.map(byId).filter(Boolean),hero=byId(k.hero)||ws[0];const hi=(hero.media.find(m=>m.t==='img')||{}).src||hero.cover;
-  kase.innerHTML=`<button class="kx" type="button" id="kx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрыть кейс</button>
-  <div class="kh"><img src="${hi}" alt=""><div class="khb"><span class="kk">Кейс · ${k.sub} · ${ws.length} ${word(ws.length)}</span><h2>${k.name}</h2><p>${k.text}</p></div></div>
-  ${ws.map((w,n)=>`<section class="kblock"><div><span class="kn">${String(n+1).padStart(2,'0')} · ${catName(w.cat)}</span><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p><a class="ghost" href="#w-${w.id}">Открыть слайдами</a></div>
-  <div class="kstrip">${w.media.map((m,j)=>`<button type="button" data-w="${w.id}" data-j="${j}" aria-label="${esc(w.title)}, слайд ${j+1}"><img src="${m.t==='img'?m.src:(m.poster||w.cover)}" alt="" loading="lazy"></button>`).join('')}</div></section>`).join('')}
+  kase.innerHTML=`<button class="kx" type="button" id="kx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>${T('Закрыть кейс','Close case')}</button>
+  <div class="kh"><img src="${hi}" alt=""><div class="khb"><span class="kk">${T('Кейс','Case')} · ${k.sub} · ${ws.length} ${word(ws.length)}</span><h2>${k.name}</h2><p>${k.text}</p></div></div>
+  ${ws.map((w,n)=>`<section class="kblock"><div><span class="kn">${String(n+1).padStart(2,'0')} · ${catName(w.cat)}</span><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p><a class="ghost" href="#w-${w.id}">${T('Открыть слайдами','Open slides')}</a></div>
+  <div class="kstrip">${w.media.map((m,j)=>`<button type="button" data-w="${w.id}" data-j="${j}" aria-label="${esc(w.title)}, ${T('слайд','slide')} ${j+1}"><img src="${m.t==='img'?m.src:(m.poster||w.cover)}" alt="" loading="lazy"></button>`).join('')}</div></section>`).join('')}
   <div class="knav">${CASES.filter(x=>x.id!==id).map(x=>`<a class="chip" href="#k-${x.id}" style="display:inline-flex;align-items:center">${x.name}</a>`).join('')}</div>`;
   kase.scrollTop=0;
   q('#kx').onclick=()=>{history.pushState(null,'',location.pathname);closeCase()};
@@ -559,10 +563,10 @@ function openPost(id){const w=byId(id)||(window.WORKS||[]).find(x=>x.id===id);if
  q('#dots').innerHTML=w.media.map(()=>'<i></i>').join('');
  const cn=catName(w.cat);
  q('#side').innerHTML=`<span class="tg">${cn}${w.tag&&w.tag.toLowerCase()!==cn.toLowerCase()?' · '+esc(w.tag):''}</span><h2 id="pTitle">${esc(w.title)}</h2><p>${esc(w.text)}</p>
- ${w.ba?`<div><span class="lbl">Было / стало — нажмите, чтобы увеличить</span><button class="ba" id="ba" type="button" aria-label="Увеличить было и стало"><img src="${w.ba}" alt="Было и стало"></button></div>`:''}
- ${w.live?`<a class="btn" href="${w.live}" target="_blank" rel="noopener">${w.liveLabel||'Открыть живой сайт ↗'}</a>`:''}
- <a class="btn${w.live?' ghost':''}" href="${TG}" target="_blank" rel="noopener">Хочу так же</a>
- ${w.wb?`<a class="btn ghost" href="${w.wb}" target="_blank" rel="noopener">Оригинал на Wildberries ↗</a><small>${NOTE}</small>`:''}`;
+ ${w.ba?`<div><span class="lbl">${T('Было / стало — нажмите, чтобы увеличить','Before / after - click to zoom')}</span><button class="ba" id="ba" type="button" aria-label="${T('Увеличить было и стало','Zoom before and after')}"><img src="${w.ba}" alt="${T('Было и стало','Before and after')}"></button></div>`:''}
+ ${w.live?`<a class="btn" href="${w.live}" target="_blank" rel="noopener">${w.liveLabel||T('Открыть живой сайт ↗','Open live site ↗')}</a>`:''}
+ <a class="btn${w.live?' ghost':''}" href="${TG}" target="_blank" rel="noopener">${T('Хочу так же','I want this too')}</a>
+ ${w.wb?`<a class="btn ghost" href="${w.wb}" target="_blank" rel="noopener">${T('Оригинал на Wildberries ↗','Original on Wildberries ↗')}</a><small>${NOTE}</small>`:''}`;
  if(w.ba)q('#ba').onclick=()=>{q('#zoom img').src=w.ba;q('#zoom').classList.add('on')};
  q('#modal').classList.add('on');lock(true);
  i=Math.min(startAt,w.media.length-1);startAt=0;ptr.scrollLeft=i*ptr.clientWidth;requestAnimationFrame(()=>{ptr.scrollLeft=i*ptr.clientWidth});upd();q('#x').focus({preventScroll:true});return true}
